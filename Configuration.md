@@ -4,8 +4,8 @@ To configure rekiq globally just do:
 
     Rekiq.configure do |config|
       config.schedule_post_work = false
-      config.expiration_margin    = 15 * 60
-      config.schedule_expired     = false
+      config.expiration_margin  = 15 * 60
+      config.schedule_expired   = false
     end
 
 To configure work individually you do it when invoking perform_recurringly:
@@ -14,8 +14,8 @@ To configure work individually you do it when invoking perform_recurringly:
       config.shift = -5 * 60
       config.addon = 'some_id'
       config.schedule_post_work = false
-      config.expiration_margin    = 15 * 60
-      config.schedule_expired     = false
+      config.expiration_margin  = 15 * 60
+      config.schedule_expired   = false
     end
 
 What each option does:
