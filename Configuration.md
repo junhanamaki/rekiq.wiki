@@ -3,7 +3,7 @@ Rekiq can be configured for each work or globally. Configuration attributes with
 To configure rekiq globally just do:
 
     Rekiq.configure do |config|
-      config.reschedule_post_work = false
+      config.schedule_post_work = false
       config.expiration_margin    = 15 * 60
       config.schedule_expired     = false
     end
@@ -13,15 +13,15 @@ To configure work individually you do it when invoking perform_recurringly:
     ExampleWorker.perform_recurringly(schedule) do |config|
       config.shift = -5 * 60
       config.addon = 'some_id'
-      config.reschedule_post_work = false
+      config.schedule_post_work = false
       config.expiration_margin    = 15 * 60
       config.schedule_expired     = false
     end
 
 What each option does:
 
-reschedule_post_work (default false):
-* indicates if next work is to be queued in sidekiq after or before the work is completed. This is important when we want to guarantee that next work doesn't run before current one terminates.
+schedule_post_work (default false):
+* indicates if next work is to be scheduled after or before the work is completed. This is important when we want to guarantee that next work doesn't run before current one terminates.
 
 expiration_margin (default 0):
 * value must be 0 or positive. This is used to calculate if a work time is expired or not. An expired work time is given by:
