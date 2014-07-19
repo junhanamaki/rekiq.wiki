@@ -3,6 +3,7 @@ Rekiq can be configured for each work or globally. Configuration attributes with
 To configure rekiq globally just do:
 
     Rekiq.configure do |config|
+      config.shift = 0
       config.schedule_post_work = false
       config.expiration_margin  = 15 * 60
       config.schedule_expired   = false
