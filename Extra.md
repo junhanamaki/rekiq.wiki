@@ -7,6 +7,7 @@ scheduled_work_time:
           include Sidekiq::Worker
 
           def perform
-            logger.info "worker scheduled to run at #{scheduled_work_time} and is running at #{Time.now}"
+            logger.info "worker scheduled to run at #{scheduled_work_time} " \
+                        "and is running at #{Time.now}"
           end
         end
