@@ -7,3 +7,4 @@ Welcome to the rekiq wiki!
   * [Configuration](https://github.com/junhanamaki/rekiq/wiki/Configuration)
   * [Terminating workers](https://github.com/junhanamaki/rekiq/wiki/Terminating-workers)
   * [Implementation](https://github.com/junhanamaki/rekiq/wiki/Implementation)
+  * [Extra](https://github.com/junhanamaki/rekiq/wiki/Extra)
