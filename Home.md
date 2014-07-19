@@ -4,5 +4,6 @@ Welcome to the rekiq wiki!
 
   * [Getting started](https://github.com/junhanamaki/rekiq/wiki/Getting-started)
   * [The schedule object](https://github.com/junhanamaki/rekiq/wiki/The-schedule-object)
-  * [Configuration]()
-  * [Implementation]()
+  * [Configuration](https://github.com/junhanamaki/rekiq/wiki/Configuration)
+  * [Terminating workers](https://github.com/junhanamaki/rekiq/wiki/Terminating-workers)
+  * [Implementation](https://github.com/junhanamaki/rekiq/wiki/Implementation)
