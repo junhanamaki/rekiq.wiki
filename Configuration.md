@@ -38,4 +38,4 @@ shift (default 0):
         work_time = schedule.next_occurrence(previous_work_time) + shift
 
 addon:
-* can be used to store any primitive object (String, Hash, Array, ...). This can be useful when we want to pass values for sidekiq middlewares (practical example at [Terminate workers](https://github.com/junhanamaki/rekiq/wiki/Terminating-workers)).
+* can be used to store any primitive object (String, Hash, Array, ...). This can be useful when we want to pass values for sidekiq middlewares (practical example at [Terminating workers](https://github.com/junhanamaki/rekiq/wiki/Terminating-workers)).
