@@ -30,7 +30,7 @@ Or install it yourself as:
           end
         end
 
-3. Create a schedule object with the recurrence rules of your choice, for now let's keep it simple and use [ice_cube](https://github.com/seejohnrun/ice_cube) as our schedule (more about schedule object at [The schedule object]()):
+3. Create a schedule object with the recurrence rules of your choice, for now let's keep it simple and use [ice_cube](https://github.com/seejohnrun/ice_cube) as our schedule (more about schedule object at [The schedule object](https://github.com/junhanamaki/rekiq/wiki/The-schedule-object)):
 
         require 'ice_cube'
 
