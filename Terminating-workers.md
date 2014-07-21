@@ -1,4 +1,33 @@
-By default, a recurring worker will keep repeating its work until schedule.next_occurrence returns nil. Besides that the only way to stop a worker is to remove the job from redis (a functionality that rekiq does not provide), or you could control your worker using your own [sidekiq middleware](https://github.com/mperham/sidekiq/wiki/Middleware).
+By default, a recurring worker will keep repeating its work until schedule.next_occurrence returns nil. Rekiq provides two ways to cancel workers:
+  * by canceller method: create a canceller method in worker and set it up with rekiq_canceller
+  * by middleware: set up a [sidekiq middleware](https://github.com/mperham/sidekiq/wiki/Middleware) to cancel yield
+
+### by canceller method
+
+If a name is set with method rekiq_canceller, the method with that name will be invoked before scheduling next work. This method has to return a bool, and when true the worker will be cancelled, and when false the worker will be executed. Keep in mind that since this runs before worker's perform method you will be canceling that work also.
+
+1. create and set up your canceller method in worker:
+
+        class ExampleWorker
+          include Sidekiq::Worker
+
+          rekiq_canceller :cancel
+
+          def cancel(work_id)
+            # in this example the worker are stored in a db,
+            # and it has method that indicates if it's active or not
+            work = Work.find(work_id)
+            !work.active?
+          end
+        end
+
+2. schedule your worker by passing work_id in config:
+
+        Worker.perform_recurringly do |config|
+          config.rekiq_canceller_args(work_id)
+        end
+
+### by middleware
 
 Assuming that you know how the middleware works it's quite simple, so let's build an example middleware that will control if a worker should be canceled or not, by using msg addon to store a tag for worker.
 
