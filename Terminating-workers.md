@@ -14,8 +14,9 @@ If a name is set with method rekiq_canceller, the method with that name will be 
           rekiq_canceller :cancel
 
           def cancel(work_id)
-            # in this example the worker are stored in a db,
-            # and it has method that indicates if it's active or not
+            # for this example imagine that we have a db which stores information
+            # about scheduled works, and for convenience it has a method that
+            # returns true or false when asked if active
             work = Work.find(work_id)
             !work.active?
           end
