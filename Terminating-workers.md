@@ -1,17 +1,22 @@
 By default, a recurring worker will keep repeating its work until schedule.next_occurrence returns nil. Rekiq provides two ways to cancel workers:
-  * by canceller method: create a canceller method in worker and set it up with rekiq_canceller
+  * by canceller method: create a canceller method in worker and set it up under sidekiq_options
   * by middleware: set up a [sidekiq middleware](https://github.com/mperham/sidekiq/wiki/Middleware) to cancel yield
 
 ### by canceller method
 
-If a name is set with method rekiq_canceller, the method with that name will be invoked before scheduling next work. This method has to return a bool, and when true the worker will be cancelled, and when false the worker will be executed. Keep in mind that since this runs before worker's perform method you will be canceling that work also.
+If the hash passed to sidekiq_options contains a key called 'recurrence_canceller_name' with the name of the canceller method as value, that method will be invoked before scheduling next work. This method has to return a boolean, so that:
+
+  * when true the worker will be cancelled
+  * when false the worker will be executed
+
+Keep in mind that since this runs before worker's perform method you will be canceling that work also.
 
 1. create and set up your canceller method in worker:
 
         class ExampleWorker
           include Sidekiq::Worker
 
-          rekiq_canceller :cancel
+          sidekiq_options recurrence_canceller_name: :cancel
 
           def cancel(work_id)
             # for this example imagine that we have a db which stores information
@@ -25,7 +30,7 @@ If a name is set with method rekiq_canceller, the method with that name will be 
 2. schedule your worker by passing work_id in config:
 
         Worker.perform_recurringly do |config|
-          config.rekiq_canceller_args(work_id)
+          config.recurrence_canceller_args(work_id)
         end
 
 ### by middleware
