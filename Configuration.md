@@ -52,4 +52,4 @@ addon:
 * This can be useful when we want to control recurring workers (practical example at [Terminating workers](https://github.com/junhanamaki/rekiq/wiki/Terminating-workers)).
 
 starting_at:
-* Indicates the time from which we want to start to calculate work times.
+* Indicates the time from which we want to start to calculate work times. It's important to note that if you want to start scheduling from the past you must also set option schedule_expired to true.
